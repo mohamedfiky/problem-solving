@@ -54,6 +54,11 @@
 
 
 let toggleLightBulbs = function(bulbs) {
+
+    // As all bulbs are switched OFF initially,
+    // and for a bulb to become and remain ON it must be on the array in an Odd number (on, off, on, ...)
+    // as if it was on the array in Even number it will be OFF again (on, off, on, off, ...).
+
     let on_bulbs = [];
     for(let i = 0; i < bulbs.length; i++){
         let count = 0;
@@ -74,6 +79,7 @@ let toggleLightBulbs = function(bulbs) {
     // convert Set back to Array to sort it
     let unique_on_bulbs_arr = [...unique_on_bulbs_set];
 
+    // sort the Array
     unique_on_bulbs_arr.sort((a, b)=> a - b)
 
     return unique_on_bulbs_arr;
